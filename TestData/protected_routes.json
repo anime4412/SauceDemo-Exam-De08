@@ -1,0 +1,32 @@
+[
+  {
+    "CaseName": "Guard_Inventory",
+    "RelativeUrl": "/inventory.html",
+    "ExpectedErrorFragment": "can only access '/inventory.html' when you are logged in"
+  },
+  {
+    "CaseName": "Guard_Cart",
+    "RelativeUrl": "/cart.html",
+    "ExpectedErrorFragment": "can only access '/cart.html' when you are logged in"
+  },
+  {
+    "CaseName": "Guard_CheckoutStepOne",
+    "RelativeUrl": "/checkout-step-one.html",
+    "ExpectedErrorFragment": "can only access '/checkout-step-one.html' when you are logged in"
+  },
+  {
+    "CaseName": "Guard_CheckoutStepTwo",
+    "RelativeUrl": "/checkout-step-two.html",
+    "ExpectedErrorFragment": "can only access '/checkout-step-two.html' when you are logged in"
+  },
+  {
+    "CaseName": "Guard_CheckoutComplete",
+    "RelativeUrl": "/checkout-complete.html",
+    "ExpectedErrorFragment": "can only access '/checkout-complete.html' when you are logged in"
+  },
+  {
+    "CaseName": "Guard_InventoryItem",
+    "RelativeUrl": "/inventory-item.html?id=4",
+    "ExpectedErrorFragment": "can only access '/inventory-item.html' when you are logged in"
+  }
+]

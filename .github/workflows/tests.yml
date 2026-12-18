@@ -1,0 +1,41 @@
+name: Automated Tests CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Build
+        run: dotnet build SauceDemo.Exam.De08.csproj --configuration Release
+
+      - name: Run NUnit Tests (Headless)
+        env:
+          HEADLESS: "true"
+          INCLUDE_FAIL_DEMO: "false"
+        run: >
+          dotnet test SauceDemo.Exam.De08.csproj --no-build --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Upload Test Results and Failure Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-and-screenshots
+          path: |
+            TestResults/
+            screenshots/
+          if-no-files-found: warn
